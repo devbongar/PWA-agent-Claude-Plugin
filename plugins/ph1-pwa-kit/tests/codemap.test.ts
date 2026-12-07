@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { withMapAttributes } from '../hooks/codemap'
 import { buildMaps, changesLayout, exportsOf, isMapped, notesOf, renderMap } from '../hooks/codemap-logic'
 
 test('only source and config files are mapped', () => {
@@ -86,6 +87,8 @@ test('the map is written at the project root without any command, and its notes 
   expect(map).not.toContain('README.md')
   expect(map).toContain('Auth checks: src/server/auth') // the notes were kept
   expect(files.get('/home/tester/.claude/CLAUDE.md') ?? '').toContain('## Ph1 code map')
+  expect(files.get('/home/tester/.claude/CLAUDE.md') ?? '').toContain('commit them along with your changes')
+  expect(files.get('/work/app/.gitattributes') ?? '').toContain('CODEMAP.md merge=union')
 })
 
 test('a big project gets an index plus one map per area, small folders stay in the index, notes stay per file', () => {
@@ -118,4 +121,14 @@ test('a big project gets an index plus one map per area, small folders stay in t
 test('a small project keeps a single map', () => {
   const maps = buildMaps('app', [{ path: 'src/a.ts', exports: ['a'] }, { path: 'src/b.ts', exports: ['b'] }], new Map())
   expect([...maps.keys()]).toEqual(['CODEMAP.md'])
+})
+
+test('.gitattributes gets the two merge lines once, keeping what was there', () => {
+  const fresh = withMapAttributes('') ?? ''
+  expect(fresh).toContain('CODEMAP.md merge=union')
+  expect(fresh).toContain('.codemap/*.md merge=union')
+  expect(withMapAttributes(fresh)).toBeUndefined() // already there: nothing to change
+  const mine = withMapAttributes('*.png binary') ?? ''
+  expect(mine.startsWith('*.png binary\n')).toBe(true)
+  expect(mine).toContain('CODEMAP.md merge=union')
 })

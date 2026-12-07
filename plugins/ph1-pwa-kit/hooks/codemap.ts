@@ -26,6 +26,25 @@ async function git($: EngineInterface, args: string[], dir: string): Promise<str
   }
 }
 
+// Merges of the maps never conflict: git keeps both sides' lines and the next refresh tidies up.
+// Only adds the lines that are missing; never changes the rest of the file.
+const ATTR_LINES = [`${MAP_FILE} merge=union`, `${AREA_DIR}/*.md merge=union`]
+export function withMapAttributes(current: string): string | undefined {
+  const have = new Set(current.split(/\r?\n/).map(l => l.trim()))
+  const missing = ATTR_LINES.filter(l => !have.has(l))
+  if (missing.length === 0) return undefined
+  const head = current && !current.endsWith('\n') ? `${current}\n` : current
+  return `${head}${head ? '\n' : ''}# ph1-pwa-kit code map: merge without conflicts\n${missing.join('\n')}\n`
+}
+
+async function ensureGitattributes($: EngineInterface, root: string): Promise<void> {
+  const path = `${root}/.gitattributes`
+  const current = (await $.fs.exists(path)) ? await $.fs.read(path).catch(() => undefined) : ''
+  if (current === undefined) return
+  const next = withMapAttributes(current)
+  if (next !== undefined) await $.fs.write(path, next)
+}
+
 // Rebuilds the map; writes it only when something changed. Silent on any failure.
 async function refresh($: EngineInterface): Promise<void> {
   if (running || !cwd) return
@@ -88,6 +107,7 @@ async function refresh($: EngineInterface): Promise<void> {
       if (existing.get(file) !== text) await $.fs.write(`${root}/${file}`, text)
     }
     if (![...maps.keys()].some(f => f.startsWith(`${AREA_DIR}/`))) await $.fs.remove(areaDir).catch(() => undefined)
+    await ensureGitattributes($, root)
   } catch {
     // never disturb the session for the map
   } finally {
@@ -103,6 +123,7 @@ const GUIDE = [
   `- In a project with ${MAP_FILE} at its root, read it before searching for files. In a big project it is an index: find the area you need there and read only that area's map in .codemap/. Then open only the files you need. The maps are kept up to date automatically (don't edit their file lists).`,
   `- When something was hard to find, add one line to the Notes section of the map that covers it (for example "Gantt chart drawing: src/features/schedule/GanttChart.tsx").`,
   '- When you brief an agent, point it at the map and name the files it needs.',
+  `- ${MAP_FILE}, ${AREA_DIR}/ and the code-map lines in .gitattributes are written by the ph1-pwa-kit plugin. They are expected: commit them along with your changes, and don't ask about them.`,
 ].join('\n')
 
 // Keeps a short marked section about the code map in the person's CLAUDE.md, which every session and agent loads.
