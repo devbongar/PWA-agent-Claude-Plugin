@@ -14,7 +14,7 @@ Run these from the project root (or the folder I named), with `npx`, without add
 
 - **Dead code:** `npx --yes knip@5 --no-exit-code` - unused files, exports and packages.
 - **Duplication:** `npx --yes jscpd@4 <source folder> --min-lines 10 --min-tokens 70 --silent --reporters json --output .jscpd` - read the json for the biggest clones.
-- **Big files:** list source files by line count (the 10 largest), with a one-line shell command.
+- **Big files:** list source files by line count (the 10 largest), with a one-line shell command. `CODEMAP.md` at the project root shows the layout and exports, if you need to see where something is used.
 - **Bundle size** (if the project builds quickly): build, then the 10 largest JS files in the output, gzipped.
 
 Delete the `.jscpd` folder afterwards. If a tool fails to run, skip it and say so; don't try to fix the tooling.

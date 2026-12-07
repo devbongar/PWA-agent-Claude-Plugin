@@ -1,9 +1,17 @@
 {
   "name": "ph1-pwa-kit",
-  "version": "1.16.0",
+  "version": "1.18.0",
   "description": "PWA development team: frontend and backend developers, QA, code and UI reviewers, plus the /new-feature workflow and bundled design skills",
   "author": {
     "name": "Ph1world Design and Construction"
   },
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "codemap": {
+      "type": "boolean",
+      "title": "Keep a code map",
+      "description": "Keep CODEMAP.md at each project root up to date automatically (files, folders and what each file exports; in a big project an index plus one map per area in .codemap/), so Claude and the agents find code without reading everything. Turn off to stop updating it.",
+      "default": true
+    }
+  }
 }

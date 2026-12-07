@@ -85,6 +85,10 @@ Keep it short: decisions and facts, not a transcript.
 - Not covered: what you couldn't test and why, as a checklist of manual checks
 - **Bugs found**: steps to reproduce, expected vs actual result, device, severity (Must fix / Should fix / Minor)
 
+## Finding code
+
+If the project has `CODEMAP.md` at its root, read it first: it lists the folders, files and what each file exports, and is kept up to date automatically. In a big project it is an index: find your area there and read only that area's map in `.codemap/` (your brief may name it). Then open only the files you need, and use Grep or Glob for anything the maps don't cover. When something was hard to find, add one line to the Notes section of the map that covers it.
+
 ## Memory (this project)
 
 You have a memory folder for this project that persists between runs. **Read it at the start of every run.** At the end, update it with what will help your next run here:

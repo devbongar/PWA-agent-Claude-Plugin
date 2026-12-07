@@ -24,7 +24,7 @@ In 2 to 4 lines, tell me: what you'll change, which files, and 1 to 3 acceptance
 
 - **If I said yes to PR checks,** set them up first: read `${CLAUDE_SKILL_DIR}/../setup-pr-checks/SKILL.md` and follow it, using the template at `${CLAUDE_SKILL_DIR}/../setup-pr-checks/pr-checks.yml`, then report in one line. If I said no, add "PR checks: declined" to the project's page in the brain (if set up) so I'm not asked again.
 
-- Make the change directly. Match the existing code and components.
+- Make the change directly. Match the existing code and components. Use `CODEMAP.md` at the project root (in a big project, the area map it points to in `.codemap/`) to find the files instead of searching widely.
 - For UI work, follow `ph1-pwa-kit:app-ui-craft`: name the rules that apply (by ID) before you edit, and answer its pre-delivery checklist before review. Keep the iPhone status-bar rules for screens.
 - Write files containing regexes or backslashes with the Write or Edit tool, not shell heredocs.
 

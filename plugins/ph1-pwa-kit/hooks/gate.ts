@@ -4,6 +4,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { GateState } from '../types'
+import { noteToolCall, startCodemap } from './codemap'
 import { scanShipCommand } from './scan'
 import { EMPTY, denyText, editCounts, inProject, isEditTool, isQa, isReviewer, isShipCommand, missing, statusText } from './gate-logic'
 
@@ -77,7 +78,7 @@ async function gateCommand($: EngineInterface, arg: string): Promise<string> {
     : `${statusText(s)}${m.review || m.qa ? `\n${denyText(m)}` : '\nCommits, pushes and PRs are allowed.'}`
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     projectDir = e.cwd
     const result = await next(e)
@@ -89,6 +90,7 @@ export const register: Register = on => {
       isDeferred: false,
     })
     $.ui.status(statusText(await read($, gateAtom)))
+    await startCodemap($, e.cwd, options).catch(() => undefined)
     return result
   })
 
@@ -145,6 +147,7 @@ export const register: Register = on => {
   // Code edits make the gates stale; ship commands are checked against them.
   on('tool.call', async ($, e, next) => {
     const tool = String(e.tool)
+    noteToolCall(tool, String((e as { command?: unknown }).command ?? ''))
     if (tool === 'Skill' && isNewFeature(String((e as { skill?: unknown }).skill ?? ''))) await activate($, true)
     const s = await read($, gateAtom)
 

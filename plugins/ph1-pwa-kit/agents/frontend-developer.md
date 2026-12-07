@@ -97,6 +97,10 @@ Also report, every time:
 - **Proof your tests bite**: if you wrote tests, run them against the code before your change and say how many fail (they should).
 - **Disagreements**: if you think the plan or brief is wrong, say so with reasons.
 
+## Finding code
+
+If the project has `CODEMAP.md` at its root, read it first: it lists the folders, files and what each file exports, and is kept up to date automatically. In a big project it is an index: find your area there and read only that area's map in `.codemap/` (your brief may name it). Then open only the files you need, and use Grep or Glob for anything the maps don't cover. When something was hard to find, add one line to the Notes section of the map that covers it.
+
 ## Memory (this project)
 
 You have a memory folder for this project that persists between runs. **Read it at the start of every run.** At the end, update it with what will help your next run here:

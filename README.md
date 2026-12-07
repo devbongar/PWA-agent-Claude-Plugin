@@ -88,4 +88,6 @@ For a private GitHub repo, each person needs access to the repo (signed in with 
 
 A project can override any agent by adding its own file with the same name in `.claude/agents/`.
 
+**Code map:** in every git project, ph1-pwa-kit keeps `CODEMAP.md` at the root up to date automatically - folders, files and what each file exports, built by a free scan (no tokens) at session start and within a minute of files changing. In a big project `CODEMAP.md` is an index pointing to one map per area in `.codemap/` (split further wherever an area is still big), so every file is listed and an agent reads only the index plus the area it needs. Claude and the agents read it before searching, so they open only the files they need. A Notes section ("where to find things") is kept across refreshes. Turn it off with the plugin's "Keep a code map" setting.
+
 **Memory:** each agent keeps a memory folder per project (commands that work, quirks, pitfalls; never credentials), read at the start of every run. With ph1-brain installed, the lead also reads and adds to `wiki/topics/agent-lessons.md` in the brain, so lessons from one project's build reach every project.

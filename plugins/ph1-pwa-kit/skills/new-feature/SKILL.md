@@ -25,7 +25,7 @@ When in doubt, choose full. If a quick change turns out to touch anything on the
 
 The brief is everything. "Review this" gets opinions; "here is what already broke, attack these four things" gets bugs. Every brief to an agent includes:
 
-1. **Scope:** the exact files or area (small: one file or a few related ones).
+1. **Scope:** the exact files or area (small: one file or a few related ones). Use the project's `CODEMAP.md` (and, in a big project, the area maps in `.codemap/` it points to) to find them. Name the files, and the area map to read, in the brief so the agent doesn't search.
 2. **What already failed:** earlier bugs, stalls or incidents in this build, and the relevant entries from the brain's **agent lessons page** (see Plan). One sentence about a past failure changes an agent's behaviour more than anything else, for example: "A previous agent stalled mid-mutation and left `REVOKE SELECT` in a migration that nearly reached git."
 3. **What to attack:** specific claims to try to break, for example "treat the developer's tests as claims, not coverage" or "attack the guard test first".
 4. **Disprove your own work:** ask it to show its work fails where it should (new tests run against the pre-change code must fail).

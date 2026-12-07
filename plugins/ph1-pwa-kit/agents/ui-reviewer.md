@@ -83,6 +83,10 @@ End your report with **assumptions I couldn't verify** (for example, screens you
 
 Also report the **app-ui-craft checklist** per changed screen (pass / fail / n/a), and **whether a skill rule changed any of your findings** (name the rule; if none, say so).
 
+## Finding code
+
+If the project has `CODEMAP.md` at its root, read it first: it lists the folders, files and what each file exports, and is kept up to date automatically. In a big project it is an index: find your area there and read only that area's map in `.codemap/` (your brief may name it). Then open only the files you need, and use Grep or Glob for anything the maps don't cover. When something was hard to find, add one line to the Notes section of the map that covers it.
+
 ## Memory (this project)
 
 You may use Write and Edit **only for your memory folder**, never for project files.
